@@ -116,3 +116,25 @@ def test_atombit_public_api_acceptance_binds_capacity_refinement():
     assert summary["large_pool"]["converged_count"] == 2048
     assert summary["refinement"]["numerical_gates_passed"]
     assert not summary["refinement"]["memory_gate_passed"]
+
+
+def test_mace_public_api_acceptance_binds_exact_contract():
+    path = Path(
+        "experiments/mace-omc-csp-public-api-acceptance-v1/"
+        "results/acceptance-result.json"
+    )
+    result = json.loads(path.read_text(encoding="utf-8"))
+
+    assert result["status"] == "pass"
+    assert result["decision"] == "accept_public_omc_csp_workflow_v1"
+    assert result["contract"]["model"] == "MACE-OFF23-Small"
+    assert result["contract"]["model_dtype"] == "torch.float64"
+    assert result["workload"]["pool_size"] == 2048
+    assert result["workload"]["unique_sources"] == 2048
+    assert result["execution"]["convergence_rate"] >= 0.99
+    assert result["scheduling"]["capacity_planning"]["policy_id"] == (
+        "omc-csp-mace-off23-small-h100-capacity-cached-expandable-v1"
+    )
+    assert result["scheduling"]["probe"]["model_forward_count"] == 0
+    assert result["memory"]["peak_reserved_fraction"] <= 0.85
+    assert all(result["gates"].values())

@@ -1,5 +1,16 @@
 # Changelog
 
+## MACE OMC-CSP public API v1
+
+- Accept the exact MACE-OFF23-Small float64, float64 BFGS,
+  `FrechetCellFilter`, cached-graph, H100 contract through `optimize_pool(...)`.
+- Validate a signed, unique XULDUD P2048 pool on six H100s with 2,046/2,048
+  structures converged, exact ordering, zero probe forwards, and 55.45% peak
+  reserved memory.
+- Bind the accepted result and signed MACE capacity policy in the regression
+  suite. The acceptance establishes execution correctness and capacity safety;
+  it does not add a new MPS performance claim.
+
 ## AtomBit OMC-CSP public API v1
 
 - Add `AtomBitBatchCalculator.from_checkpoint(...)` and a complete
