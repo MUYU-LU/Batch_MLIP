@@ -25,3 +25,11 @@ checkpoints/
 *.pt
 *.pth
 *.ckpt
+
+# Workspace artifacts belong beside the checkout, not inside it.
+/exports/
+/archive/
+
+# Existing tracked historical archives remain unchanged.
+experiments/**/raw-results*.tar.gz
+experiments/**/raw-*-results.tar.gz

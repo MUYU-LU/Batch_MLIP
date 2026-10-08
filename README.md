@@ -21,6 +21,13 @@ The engine concatenates independent atomic systems into one heterogeneous graph 
 
 ## Repository layout
 
+The maintained workspace uses a single daily checkout at
+`/public/home/lmy/Batch_imple_project/repo/`. Actual inputs, runs, exports, and
+archives live beside this checkout. See the Chinese
+[workspace and Git rules](docs/project-layout.md) and
+[experiment index](docs/experiment-index.md). Historical example paths below
+are retained; new research runs follow the workspace-level EXP/run convention.
+
 ```text
 batch_mlip/             Canonical public package
 atombit_batch/          Thin compatibility namespace for the former package name
