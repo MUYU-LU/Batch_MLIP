@@ -2,7 +2,7 @@ schema_version: 1
 
 workload:
   manifest: benchmarks/workloads/manifests/EVAL-MIX-R32-v1.json
-  dataset_dir: /public/home/lmy/Batch_imple_project/atombit_batch_lab/data/T2_test/structures
+  dataset_dir: /public/home/lmy/Batch_imple_project/data/legacy-datasets/T2_test/structures
 
 calculator:
   factory: batch_mlip.models.mace:load_mace_off_batch
@@ -25,5 +25,6 @@ run:
   repeat_index: 0
 
 output:
-  directory: runs/controlled/example
-  registry: runs/controlled/registry.csv
+  # Replace NNN and short-topic using the project-root EXPERIMENTS.md registry.
+  directory: ../runs/exp-NNN-short-topic/run-NNN
+  registry: ../runs/exp-NNN-short-topic/registry.csv
